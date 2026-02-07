@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>认证与准入数据库</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="header module">
+  <a href="index.html" class="home-link">
+    <i class="fas fa-home"></i>
+    返回首页
+  </a>
+  <a href="countries.html" class="back-link">
+    <i class="fas fa-arrow-left"></i>
+    返回上一级
+  </a>
+  <h1>认证与准入数据库</h1><p id="cert-subtitle">新能源汽车出海认证体系分类查询</p>
+</div>
+
+<div class="container">
+  <div class="card">
+    <div class="section-title"><i class="fas fa-database"></i> 数据库说明</div>
+    <div class="info-box">
+      <p><strong>认证与准入数据库</strong>提供全球主要市场的新能源汽车认证体系分类查询功能。按照整车认证、电池认证、环保与合规认证三大类别进行层级管理，每个认证条目包含认证名称、适用车型、认证体系、生效时间、准入趋势与风险提示、官方链接来源等六个维度信息。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><i class="fas fa-filter"></i> 按国家筛选</div>
+    <div id="country-filters" class="filter-buttons">
+      <button class="filter-btn active" data-country="all">全部国家</button>
+      <button class="filter-btn" data-country="germany">🇩🇪 德国</button>
+      <button class="filter-btn" data-country="france">🇫🇷 法国</button>
+      <button class="filter-btn" data-country="brazil">🇧🇷 巴西</button>
+      <button class="filter-btn" data-country="thailand">🇹🇭 泰国</button>
+      <button class="filter-btn" data-country="uae">🇦🇪 阿联酋</button>
+    </div>
+  </div>
+
+  <div class="section-title main-title"><i class="fas fa-car"></i> 整车认证</div>
+  <div id="vehicle-cert-list" class="cert-list"></div>
+
+  <div class="section-title main-title"><i class="fas fa-battery-full"></i> 电池认证</div>
+  <div id="battery-cert-list" class="cert-list"></div>
+
+  <div class="section-title main-title"><i class="fas fa-recycle"></i> 环保与合规认证</div>
+  <div id="environmental-cert-list" class="cert-list"></div>
+</div>
+<div class="footer">
+  <div class="footer-content">
+    <div class="footer-logo">
+      <i class="fas fa-car-side"></i>
+      <span>新能源汽车出海政策解读与风险预警平台</span>
+    </div>
+    <div class="footer-links">
+      <a href="countries.html">国家专题</a>
+      <a href="policy.html">政策合规</a>
+      <a href="certifications.html">认证准入</a>
+      <a href="warnings.html">风险预警</a>
+    </div>
+    <div class="footer-copyright">
+      © 2025 新能源汽车出海政策解读与风险预警平台
+    </div>
+  </div>
+</div>
+
+<style>
+/* 筛选按钮样式 */
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-start;
+}
+
+.filter-btn {
+  padding: 10px 18px;
+  background: linear-gradient(135deg, #f7fbff 0%, #e8f2ff 100%);
+  border: 1.5px solid #b8d4f5;
+  border-radius: 10px;
+  color: #003366;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+}
+
+.filter-btn:hover {
+  background: linear-gradient(135deg, #e8f2ff 0%, #d6e8ff 100%);
+  border-color: #99c2ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 51, 102, 0.15);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, #003366 0%, #0052a3 100%);
+  border-color: #003366;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(0, 51, 102, 0.35);
+}
+
+/* 认证条目卡片样式 */
+.cert-item {
+  background: linear-gradient(145deg, #ffffff 0%, #fafdff 100%);
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 16px rgba(0, 51, 102, 0.06);
+  border: 1px solid #e3eeff;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.cert-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, #003366 0%, #0052a3 100%);
+  border-radius: 4px 0 0 4px;
+}
+
+.cert-item:hover {
+  box-shadow: 0 8px 24px rgba(0, 51, 102, 0.12);
+  transform: translateX(4px);
+  border-color: #cce0f5;
+}
+
+.cert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e3eeff;
+}
+
+.cert-name {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 600;
+  color: #003366;
+  line-height: 1.5;
+}
+
+.cert-country {
+  padding: 5px 12px;
+  background: linear-gradient(135deg, #e8f2ff 0%, #d6e8ff 100%);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #003366;
+  white-space: nowrap;
+}
+
+.cert-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.cert-detail-item {
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #f7fbff 0%, #fff 100%);
+  border-radius: 8px;
+  border-left: 3px solid #0066cc;
+}
+
+.cert-detail-item.risk-highlight {
+  grid-column: 1 / -1;
+  padding: 16px 18px;
+  background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+  border-left: 4px solid #e60000;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cert-detail-item.risk-highlight::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle, rgba(230, 0, 0, 0.05) 0%, transparent 70%);
+  border-radius: 0 0 0 100%;
+}
+
+.cert-detail-item.risk-highlight .cert-detail-label {
+  color: #cc0000;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.cert-detail-label {
+  font-size: 12px;
+  color: #5a6c7d;
+  font-weight: 600;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cert-detail-value {
+  font-size: 13px;
+  color: #2c3e50;
+  line-height: 1.6;
+  word-wrap: break-word;
+}
+
+.cert-detail-value a {
+  color: #0066cc;
+  word-break: break-all;
+}
+
+.cert-detail-value a:hover {
+  text-decoration: underline;
+}
+
+.cert-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: linear-gradient(135deg, #f7fbff 0%, #e8f2ff 100%);
+  border: 1px solid #b8d4f5;
+  border-radius: 6px;
+  color: #0066cc;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  margin-top: 6px;
+}
+
+.cert-link:hover {
+  background: linear-gradient(135deg, #e8f2ff 0%, #d6e8ff 100%);
+  border-color: #99c2ff;
+  transform: translateX(2px);
+}
+
+.cert-link i {
+  font-size: 10px;
+}
+
+@media (max-width: 768px) {
+  .filter-buttons {
+    gap: 10px;
+  }
+
+  .filter-btn {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .cert-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cert-details {
+    grid-template-columns: 1fr;
+  }
+
+  .cert-item {
+    padding: 18px;
+  }
+
+  .cert-name {
+    font-size: 15px;
+  }
+}
+
+.no-data {
+  text-align: center;
+  padding: 40px 20px;
+  color: #7a8d9d;
+  font-size: 14px;
+}
+
+.no-data i {
+  font-size: 48px;
+  margin-bottom: 16px;
+  color: #b8c8d8;
+  display: block;
+}
+</style>
+
+<script>
+// 认证数据 - 三级结构：二级分类 → 三级维度
+const certificationsData = {
+  vehicle: [
+    {
+      country: 'germany',
+      countryName: '德国',
+      name: '欧盟整车型式认证（EU WVTA）',
+      vehicleType: 'BEV、PHEV',
+      system: '德国按照欧盟统一型式认证要求执行 EU WVTA，涵盖车辆安全、电气性能、结构完整性等方面。',
+      effectiveDate: '欧盟统一实施（现行有效）',
+      trendRisk: '认证标准持续演进，新能源汽车准入门槛提高。企业需持续关注欧盟法规更新，确保产品符合最新要求。',
+      officialLink: 'https://ec.europa.eu/growth/sectors/automotive/type-approval_en'
+    },
+    {
+      country: 'france',
+      countryName: '法国',
+      name: '欧盟整车型式认证（EU WVTA）',
+      vehicleType: 'BEV、PHEV',
+      system: '欧洲统一整车型式认可（EU Whole Vehicle Type Approval），在法国境内适用。',
+      effectiveDate: '欧盟统一实施（现行有效）',
+      trendRisk: '认证标准不断更新，车辆安全与电子系统测试要求更严格。建议提前与法国认证机构沟通。',
+      officialLink: 'https://ec.europa.eu/growth/sectors/automotive/type-approval_en'
+    },
+    {
+      country: 'brazil',
+      countryName: '巴西',
+      name: '巴西整车型式认证（CONTRAN + INMETRO）',
+      vehicleType: '纯电动（BEV）、插电式混合动力（PHEV）',
+      system: '由巴西交通委员会（CONTRAN）和国家计量、质量与技术研究院（INMETRO）执行整车型式认证。',
+      effectiveDate: '已长期实施（现行有效）',
+      trendRisk: '认证要求趋严，安全与电气合规测试标准不断更新；未完成认证将无法在巴西市场销售。',
+      officialLink: 'https://www.inmetro.gov.br/qualidade/sistemas.asp'
+    },
+    {
+      country: 'thailand',
+      countryName: '泰国',
+      name: '泰国工业标准（TISI）整车认证',
+      vehicleType: 'BEV、PHEV',
+      system: '由泰国工业标准协会（TISI）对整车执行技术、安全与性能标准认证。',
+      effectiveDate: '已实施（持续更新标准）',
+      trendRisk: 'TISI 标准逐步与国际标准接轨，对电气安全和整车可靠性要求提升。',
+      officialLink: 'https://www.tisi.go.th/index_en.php'
+    },
+    {
+      country: 'uae',
+      countryName: '阿联酋',
+      name: 'GSO / ESMA 整车准入认证',
+      vehicleType: 'BEV、PHEV',
+      system: '由海湾标准化组织（GSO）与阿联酋标准与计量局（ESMA）执行。',
+      effectiveDate: '已实施（分车型、分标准适用）',
+      trendRisk: '对进口整车的合规测试和文件要求提升。建议提前准备完整技术文档。',
+      officialLink: 'https://www.esma.gov.ae/en-us/standards/automotive'
+    }
+  ],
+  battery: [
+    {
+      country: 'germany',
+      countryName: '德国',
+      name: '欧盟电池法规（德国执行）',
+      vehicleType: '新能源汽车动力电池',
+      system: '德国全面执行欧盟电池法规要求，涵盖电池安全、信息披露、可追溯性、回收责任。',
+      effectiveDate: '2023 年起生效，分阶段实施',
+      trendRisk: '电池合规要求不断提高，需提前布局回收体系。企业需建立完整的电池供应链追溯系统。',
+      officialLink: 'https://eur-lex.europa.eu/eli/reg/2023/1542/oj'
+    },
+    {
+      country: 'france',
+      countryName: '法国',
+      name: '欧盟电池法规（EU Battery Regulation）',
+      vehicleType: '动力电池组及核心电池组件',
+      system: '欧盟统一电池法规，涵盖安全、信息披露、可追溯性和回收责任。',
+      effectiveDate: '2023 年起生效，分阶段实施',
+      trendRisk: '法规逐步落地，电池合规将与市场准入和产品责任直接挂钩。需关注分阶段实施时间表。',
+      officialLink: 'https://eur-lex.europa.eu/eli/reg/2023/1542/oj'
+    },
+    {
+      country: 'brazil',
+      countryName: '巴西',
+      name: '动力电池安全与质量认证（INMETRO）',
+      vehicleType: '新能源汽车动力电池及电池组件',
+      system: 'INMETRO 对动力电池安全、耐久性及运输安全进行测试与认证。',
+      effectiveDate: '已实施（持续更新技术标准）',
+      trendRisk: '电池单体和模块安全要求逐步细化，电池不合规将影响整车通关与销售。',
+      officialLink: 'https://www.inmetro.gov.br/consumidor/produtos/baterias.asp'
+    },
+    {
+      country: 'thailand',
+      countryName: '泰国',
+      name: '动力电池安全与回收要求',
+      vehicleType: 'BEV、PHEV 电池组件',
+      system: '由泰国能源部与工业部制定电池安全及回收管理要求。',
+      effectiveDate: '已发布并逐步实施',
+      trendRisk: '电池回收与安全要求正在制度化，对供应链和整车企业提出长期合规责任。',
+      officialLink: 'http://www.energy.go.th/'
+    },
+    {
+      country: 'uae',
+      countryName: '阿联酋',
+      name: '动力电池安全与进口合规要求',
+      vehicleType: '动力电池及相关组件',
+      system: '由 ESMA 监管进口动力电池的安全、标签和运输合规性。',
+      effectiveDate: '已实施',
+      trendRisk: '电池安全审查趋严，影响进口效率。需确保所有进口电池符合当地安全标准。',
+      officialLink: 'https://www.esma.gov.ae/en-us/standards/electrical'
+    }
+  ],
+  environmental: [
+    {
+      country: 'germany',
+      countryName: '德国',
+      name: '气候保护与能效法规',
+      vehicleType: '新能源汽车全类别',
+      system: '德国气候保护法与能源效率法规体系，包含碳排放、回收、ELV指令等。',
+      effectiveDate: '已实施（阶段性强化）',
+      trendRisk: '能效与排放要求持续提高，影响长期市场合规成本。建议提前布局绿色生产体系。',
+      officialLink: 'https://www.bmwi.de/Navigation/EN/Home/home.html'
+    },
+    {
+      country: 'france',
+      countryName: '法国',
+      name: '汽车碳排放与环境合规要求',
+      vehicleType: '所有新能源汽车',
+      system: '在欧盟框架下执行 CO₂ 排放与环境监管政策，包含全生命周期碳排放声明、可回收材料比例要求。',
+      effectiveDate: '已实施（持续更新目标）',
+      trendRisk: '环保表现与补贴、市场竞争力挂钩。需关注碳排放核算标准的变化。',
+      officialLink: 'https://ec.europa.eu/clima/policies/transport/vehicles_en'
+    },
+    {
+      country: 'brazil',
+      countryName: '巴西',
+      name: 'PROCONVE L8 排放与环保标准',
+      vehicleType: '所有新能源汽车及相关车型',
+      system: '巴西国家机动车污染控制计划（PROCONVE）L8 阶段标准，包含排放与环保认证。',
+      effectiveDate: '已实施',
+      trendRisk: '环保标准持续提升，环保合规成为市场基本门槛。需定期了解标准更新情况。',
+      officialLink: 'http://www.mma.gov.br/port/conama/'
+    },
+    {
+      country: 'thailand',
+      countryName: '泰国',
+      name: '国家能源计划（NEP）环保要求',
+      vehicleType: '新能源汽车全类别',
+      system: '作为国家能源与低碳发展战略的一部分实施，包含排放标准和回收要求。',
+      effectiveDate: '已发布并持续推进',
+      trendRisk: '目前以政策导向为主，未来可能转化为市场准入或激励条件。',
+      officialLink: 'https://www.nea.or.th/'
+    },
+    {
+      country: 'uae',
+      countryName: '阿联酋',
+      name: '国家可持续与低碳发展政策',
+      vehicleType: '新能源汽车全类别',
+      system: '阿联酋国家可持续发展战略框架，包含碳排放与环保合规要求。',
+      effectiveDate: '已发布并实施',
+      trendRisk: '未来可能纳入市场准入与激励体系。建议持续关注政策变化。',
+      officialLink: 'https://u.ae/en/about-the-uae/strategies-initiatives-and-awards'
+    }
+  ]
+};
+
+// 渲染认证条目
+function renderCertifications(type, filterCountry = 'all') {
+  const container = document.getElementById(`${type}-cert-list`);
+  const data = certificationsData[type];
+  
+  const filteredData = filterCountry === 'all' 
+    ? data 
+    : data.filter(item => item.country === filterCountry);
+  
+  if (filteredData.length === 0) {
+    container.innerHTML = `
+      <div class="no-data">
+        <i class="fas fa-folder-open"></i>
+        <p>该分类下暂无数据</p>
+      </div>
+    `;
+    return;
+  }
+  
+  container.innerHTML = filteredData.map(item => `
+    <div class="cert-item">
+      <div class="cert-header">
+        <div class="cert-name">${item.name}</div>
+        <div class="cert-country">${item.countryName}</div>
+      </div>
+      <div class="cert-details">
+        <div class="cert-detail-item">
+          <div class="cert-detail-label"><i class="fas fa-car"></i> 适用车型</div>
+          <div class="cert-detail-value">${item.vehicleType}</div>
+        </div>
+        <div class="cert-detail-item">
+          <div class="cert-detail-label"><i class="fas fa-cogs"></i> 认证体系</div>
+          <div class="cert-detail-value">${item.system}</div>
+        </div>
+        <div class="cert-detail-item">
+          <div class="cert-detail-label"><i class="fas fa-calendar-alt"></i> 生效时间</div>
+          <div class="cert-detail-value">${item.effectiveDate}</div>
+        </div>
+        <div class="cert-detail-item risk-highlight">
+          <div class="cert-detail-label"><i class="fas fa-exclamation-triangle"></i> 准入趋势与风险提示</div>
+          <div class="cert-detail-value">${item.trendRisk}</div>
+        </div>
+        <div class="cert-detail-item" style="grid-column: 1 / -1;">
+          <div class="cert-detail-label"><i class="fas fa-external-link-alt"></i> 官方链接来源</div>
+          <div class="cert-detail-value">
+            <a href="${item.officialLink}" target="_blank" class="cert-link">
+              ${item.officialLink} <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// 筛选按钮事件
+document.getElementById('country-filters').addEventListener('click', function(e) {
+  if (e.target.classList.contains('filter-btn')) {
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    e.target.classList.add('active');
+    
+    const country = e.target.dataset.country;
+    renderCertifications('vehicle', country);
+    renderCertifications('battery', country);
+    renderCertifications('environmental', country);
+  }
+});
+
+// 初始渲染
+renderCertifications('vehicle');
+renderCertifications('battery');
+renderCertifications('environmental');
+</script>
+</body></html>

@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>政策合规解读</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="header">
+  <a href="index.html" class="home-link">
+    <i class="fas fa-home"></i>
+    返回首页
+  </a>
+  <a href="countries.html" class="back-link">
+    <i class="fas fa-arrow-left"></i>
+    返回上一级
+  </a>
+  <h1>政策合规解读</h1>
+  <p id="policy-subtitle">新能源汽车出海六大政策维度</p>
+</div>
+
+<div class="container">
+
+  <!-- 国家筛选 -->
+  <div class="card">
+    <div class="section-title"><i class="fas fa-filter"></i> 国家筛选</div>
+    <div class="country-filter" id="policy-country-filter">
+      <button class="filter-btn active" data-country="all">全部</button>
+      <button class="filter-btn" data-country="brazil">🇧🇷 巴西</button>
+      <button class="filter-btn" data-country="thailand">🇹🇭 泰国</button>
+      <button class="filter-btn" data-country="france">🇫🇷 法国</button>
+      <button class="filter-btn" data-country="germany">🇩🇪 德国</button>
+      <button class="filter-btn" data-country="uae">🇦🇪 阿联酋</button>
+    </div>
+  </div>
+
+  <!-- 市场准入 -->
+  <div class="card" id="market">
+    <div class="section-title"><i class="fas fa-door-open"></i> 市场准入</div>
+    <div class="important-note">
+      <strong>说明：</strong>市场准入类政策直接影响新能源汽车是否能够进入目标市场。
+    </div>
+    <div class="policy-table-container">
+      <table class="policy-table">
+        <thead>
+          <tr>
+            <th>国家</th>
+            <th>政策类型</th>
+            <th>政策名称</th>
+            <th>生效时间</th>
+            <th>政策摘要</th>
+            <th>产生影响</th>
+            <th>官方链接</th>
+          </tr>
+        </thead>
+        <tbody id="market-tbody">
+          <!-- 动态填充 -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 关税与税费 -->
+  <div class="card" id="tariff">
+    <div class="section-title"><i class="fas fa-percentage"></i> 关税与税费</div>
+    <div class="important-note">
+      <strong>说明：</strong>关税与税费类政策影响新能源汽车的进口成本和市场竞争力。
+    </div>
+    <div class="policy-table-container">
+      <table class="policy-table">
+        <thead>
+          <tr>
+            <th>国家</th>
+            <th>政策类型</th>
+            <th>政策名称</th>
+            <th>生效时间</th>
+            <th>政策摘要</th>
+            <th>产生影响</th>
+            <th>官方链接</th>
+          </tr>
+        </thead>
+        <tbody id="tariff-tbody">
+          <!-- 动态填充 -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 补贴与限制 -->
+  <div class="card" id="subsidy">
+    <div class="section-title"><i class="fas fa-hand-holding-usd"></i> 补贴与限制</div>
+    <div class="important-note">
+      <strong>说明：</strong>补贴与限制类政策影响新能源汽车的消费成本和市场推广。
+    </div>
+    <div class="policy-table-container">
+      <table class="policy-table">
+        <thead>
+          <tr>
+            <th>国家</th>
+            <th>政策类型</th>
+            <th>政策名称</th>
+            <th>生效时间</th>
+            <th>政策摘要</th>
+            <th>产生影响</th>
+            <th>官方链接</th>
+          </tr>
+        </thead>
+        <tbody id="subsidy-tbody">
+          <!-- 动态填充 -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 出口与贸易管制 -->
+  <div class="card" id="export">
+    <div class="section-title"><i class="fas fa-ship"></i> 出口与贸易管制</div>
+    <div class="important-note">
+      <strong>说明：</strong>出口与贸易管制类政策影响新能源汽车的出口流程和贸易合规。
+    </div>
+    <div class="policy-table-container">
+      <table class="policy-table">
+        <thead>
+          <tr>
+            <th>国家</th>
+            <th>政策类型</th>
+            <th>政策名称</th>
+            <th>生效时间</th>
+            <th>政策摘要</th>
+            <th>产生影响</th>
+            <th>官方链接</th>
+          </tr>
+        </thead>
+        <tbody id="export-tbody">
+          <!-- 动态填充 -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 环保与碳排放 -->
+  <div class="card" id="carbon">
+    <div class="section-title"><i class="fas fa-leaf"></i> 环保与碳排放</div>
+    <div class="important-note">
+      <strong>说明：</strong>环保与碳排放类政策要求新能源汽车满足严格的环保和碳排放标准。
+    </div>
+    <div class="policy-table-container">
+      <table class="policy-table">
+        <thead>
+          <tr>
+            <th>国家</th>
+            <th>政策类型</th>
+            <th>政策名称</th>
+            <th>生效时间</th>
+            <th>政策摘要</th>
+            <th>产生影响</th>
+            <th>官方链接</th>
+          </tr>
+        </thead>
+        <tbody id="carbon-tbody">
+          <!-- 动态填充 -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 安全与监管 -->
+  <div class="card" id="safety">
+    <div class="section-title"><i class="fas fa-shield-alt"></i> 安全与监管</div>
+    <div class="important-note">
+      <strong>说明：</strong>安全与监管类政策要求新能源汽车满足严格的安全标准和监管要求。
+    </div>
+    <div class="policy-table-container">
+      <table class="policy-table">
+        <thead>
+          <tr>
+            <th>国家</th>
+            <th>政策类型</th>
+            <th>政策名称</th>
+            <th>生效时间</th>
+            <th>政策摘要</th>
+            <th>产生影响</th>
+            <th>官方链接</th>
+          </tr>
+        </thead>
+        <tbody id="safety-tbody">
+          <!-- 动态填充 -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-content">
+    <div class="footer-logo">
+      <i class="fas fa-car-side"></i>
+      <span>新能源汽车出海政策解读与风险预警平台</span>
+    </div>
+    <div class="footer-links">
+      <a href="countries.html">国家专题</a>
+      <a href="policy.html">政策合规</a>
+      <a href="certifications.html">认证准入</a>
+      <a href="warnings.html">风险预警</a>
+    </div>
+    <div class="footer-copyright">
+      © 2025 新能源汽车出海政策解读与风险预警平台
+    </div>
+  </div>
+</div>
+
+<style>
+.country-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.filter-btn {
+  padding: 10px 20px;
+  border: 2px solid #0052a3;
+  background: #fff;
+  color: #0052a3;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+  background: #e3eeff;
+  transform: translateY(-2px);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, #003366 0%, #0052a3 100%);
+  color: #fff;
+  border-color: #003366;
+}
+
+.policy-table-container {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+.policy-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 1200px;
+}
+
+.policy-table thead {
+  background: linear-gradient(135deg, #003366 0%, #0052a3 100%);
+  color: #fff;
+}
+
+.policy-table th {
+  padding: 14px 12px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid #003366;
+  white-space: nowrap;
+}
+
+.policy-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #e3eeff;
+  color: #5a6c7d;
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.policy-table tbody tr:hover {
+  background: linear-gradient(135deg, #f7fbff 0%, #edf4ff 100%);
+}
+
+.policy-table tbody tr:nth-child(even) {
+  background: #fafdff;
+}
+
+.policy-table tbody tr:nth-child(even):hover {
+  background: linear-gradient(135deg, #f7fbff 0%, #edf4ff 100%);
+}
+
+.policy-link {
+  color: #0066cc;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  word-break: break-all;
+  overflow-wrap: break-word;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.policy-link:hover {
+  color: #004080;
+  text-decoration: underline;
+}
+
+.policy-empty {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .country-filter {
+    justify-content: center;
+  }
+
+  .filter-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+
+  .policy-table {
+    font-size: 11px;
+  }
+
+  .policy-table th,
+  .policy-table td {
+    padding: 10px 8px;
+  }
+}
+</style>
+
+<script>
+// 政策数据库
+const policyDatabase = {
+  market: [
+    {
+      country: 'brazil',
+      countryName: '巴西',
+      type: '市场准入类',
+      name: '总统令规范 MOVER 计划的技术与市场准入要求（Decreto 规范性措施）',
+      effectiveTime: '2025年6月起',
+      summary: '2025年4月巴西总统签署总统令，对 MOVER 计划的技术、环境和安全指标进行细则规范，要求从2025年6月起进入巴西市场的车辆制造商/进口商必须符合能效、可回收性、环境标签和安全参数等要求，以确保新能源汽车在销售前满足统一的环保和能效标准。',
+      impact: '这一细则意味着中国出口企业需为巴西市场量身准备符合能效与环境标签要求的车型，否则即便关税合规也可能因不满足市场准入技术标准而影响销售；符合要求的车型将更有竞争优势。',
+      link: 'https://www.gov.br/planalto/en/latest-news/2025/04/president-lula-signs-decree-that-regulates-green-mobility-and-innovation-program'
+    },
+    {
+      country: 'thailand',
+      countryName: '泰国',
+      type: '市场准入类',
+      name: '泰国投资促进委员会（BOI）电动汽车促进措施（EV 3 / EV 3.5计划）',
+      effectiveTime: '2024年至2027年',
+      summary: '这是泰国吸引电动汽车投资与生产的核心激励政策。通过提供高达8年企业所得税豁免、关键零部件进口关税减免及购车补贴，鼓励企业在泰建立完整供应链。政策核心是"以市场换产业"，要求享受优惠的企业必须承诺在泰国进行本地化生产，并满足特定时间节点内的产量目标。',
+      impact: '为中国车企进入泰国市场提供了明确的投资优惠路径，但同时也设立了本地化生产的准入门槛。车企若想获得最大政策红利，必须在泰投资设厂。',
+      link: 'https://www.boi.go.th/'
+    },
+    {
+      country: 'france',
+      countryName: '法国',
+      type: '市场准入类',
+      name: '法国《电池法规实施细则》（呼应欧盟电池法规）',
+      effectiveTime: '2024年12月起分阶段实施',
+      summary: '落实欧盟新电池法，将电池分五类细化管理，要求电动车电池完成EPR注册、提供碳足迹声明与全生命周期追溯，设定2030年电池最低再生材料比例与回收目标，强化供应链安全与可持续性。',
+      impact: '该政策大幅提升了电动车电池的市场准入与合规运营要求，车企需新增EPR注册、回收费用缴纳、碳足迹核算等多项成本。',
+      link: 'https://www.legifrance.gouv.fr/'
+    },
+    {
+      country: 'germany',
+      countryName: '德国',
+      type: '市场准入类',
+      name: '新能源汽车型式认证与市场准入政策（含欧盟欧七标准）',
+      effectiveTime: '2024年5月28日',
+      summary: '德国新能源汽车市场准入执行欧盟统一标准，由德国技术监督协会（TÜV）负责全维度测试认证，核心涵盖电池稳定性、续航真实性、充电兼容性、信息安全等指标，强制通过Euro NCAP碰撞测试及Euro 6dIV环保标准。',
+      impact: '德国形成"欧盟统一标准+德国本土严格执行"的准入体系。未通过认证的车型无法进入市场，认证标准高、流程复杂。',
+      link: 'https://www.bundesumweltministerium.de'
+    },
+    {
+      country: 'uae',
+      countryName: '阿联酋',
+      type: '市场准入类',
+      name: '《国家电动汽车战略2031》',
+      effectiveTime: '2022年启动',
+      summary: '这是阿联酋为推动交通领域电动化转型推出的核心政策，2022年启动并分阶段落地。政策目标是到2031年让电动汽车占新车销量的50%，配套措施包括对电动车进口商和本地制造商减免关税、豁免牌照费。',
+      impact: '对中国新能源车企而言，这一政策直接降低了市场准入成本，借助关税减免和牌照优惠，可快速提升产品价格竞争力。',
+      link: 'https://u.ae/en-US/about-the-uae/strategies-initiatives-and-awards/policies/transport-and-infrastructure/national-electric-vehicles-policy'
+    }
+  ],
+  tariff: [
+    {
+      country: 'brazil',
+      countryName: '巴西',
+      type: '关税与税费类',
+      name: '提高电动/混合动力车进口税的关税调整政策（Camex 关税安排）',
+      effectiveTime: '2027年1月起',
+      summary: '巴西外贸管理委员会（Camex）决定将进口新能源汽车（包括电动BEV与混合动力HEV）及相关散件（CKD/SKD）关税率统一提升至35%，且这一调整提前于原计划实施。',
+      impact: '这一关税提升政策将直接增加中国制造电动/混合动力车出口到巴西的成本，若未通过本地组装或生产，中国新能源车企可能面临更高价格压力。',
+      link: 'https://www.gov.br/mdic/pt-br/assuntos/noticias/2025/julho/gecex-delibera-sobre-cronograma-de-elevacao-tarifaria-para-carros-eletricos-e-hibridos-importados'
+    }
+  ],
+  subsidy: [
+    {
+      country: 'brazil',
+      countryName: '巴西',
+      type: '环保与碳排放类',
+      name: '绿色出行与创新计划 / MOVER',
+      effectiveTime: '2024年6月起',
+      summary: '巴西联邦政府推出"绿色出行与创新计划"（MOVER），作为国家新能源汽车和汽车产业可持续发展核心政策，明确以减碳、能效提升和技术创新为要素替代旧的 Rota 2030 程序。',
+      impact: '中国新能源汽车出口巴西将面临更高的环保准入标准和生命周期要求，但相对激励机制（如研发抵免）也利于具备先进技术实力的中国车企提升竞争力。',
+      link: 'https://www.gov.br/mdic/pt-br/assuntos/sdic/setor-automotivo/programa-mover'
+    },
+    {
+      country: 'thailand',
+      countryName: '泰国',
+      type: '环保与碳排放类',
+      name: '针对混合动力汽车(HEV)的消费税减免措施',
+      effectiveTime: '2028年1月1日至2032年8月31日',
+      summary: '这是泰国能源领域的顶层战略蓝图，该计划设定了到2037年可再生能源发电占比达到50%，并在2050年实现碳中和的宏伟目标。在交通领域，其核心是系统性推动电动化转型。',
+      impact: '为中国新能源汽车的长期布局提供了根本性的政策稳定性与市场确定性。这意味着泰国对电动汽车的支持不是短期刺激，而是持续数十年的国家战略。',
+      link: 'https://www.eppo.go.th/'
+    },
+    {
+      country: 'germany',
+      countryName: '德国',
+      type: '补贴与限制类',
+      name: '新电动车辆补贴与税收激励政策',
+      effectiveTime: '2026年1月1日起生效',
+      summary: '联邦政府于2026年1月19日重启电动汽车购车补贴，总规模30亿欧元，面向私人消费者提供1500至6000欧元分级补贴，覆盖2026年1月1日后新注册的纯电动、符合标准的插混及增程式M1类新车。',
+      impact: '按车辆类型、家庭人口及收入水平差异化发放。税收方面，企业购置电动汽车可享算术递减折旧法，购置当年折旧率75%，后续逐年递减。',
+      link: 'https://www.bundesumweltministerium.de'
+    }
+  ],
+  export: [],
+  carbon: [
+    {
+      country: 'brazil',
+      countryName: '巴西',
+      type: '环保与碳排放类',
+      name: '绿色出行与创新计划 / MOVER',
+      effectiveTime: '2024年6月起',
+      summary: '该计划将严格环境/能效标准与税收激励挂钩，如根据车辆生命周期碳排放、能效和可回收性设定激励等级，并提供研发相关税收抵免以及工业产品税（IPI）的奖励-惩罚机制。',
+      impact: '长期看，如果无法满足环保和碳排放指标，出口车型可能失去税收优惠，成本上升。',
+      link: 'https://www.gov.br/mdic/pt-br/assuntos/sdic/setor-automotivo/programa-mover'
+    },
+    {
+      country: 'thailand',
+      countryName: '泰国',
+      type: '环保与碳排放类',
+      name: '国家能源计划 (NEP)',
+      effectiveTime: '2024年至2037年',
+      summary: '该政策旨在全面推动汽车产业电动化，对在泰国生产的混合动力（HEV）和轻度混合动力（MHEV）汽车提供大幅消费税优惠。税率可从原有的25-35%降至6%或9%。',
+      impact: '为中国在混合动力技术领域有优势的车企提供了重要的市场切入窗口。企业可以通过在泰国生产符合低碳标准的HEV车型，以更低的税务成本和价格竞争力快速占领市场份额。',
+      link: 'https://www.eppo.go.th/'
+    },
+    {
+      country: 'france',
+      countryName: '法国',
+      type: '环保与碳排放类',
+      name: '2026年法国生态奖金（Bonus Écologique）优化政策',
+      effectiveTime: '2026年1月1日起执行',
+      summary: '延续并优化纯电新车购置补贴，按收入分级提供2000-4000欧元补贴，车价上限4.7万欧元，新增电池欧洲产额外奖励，强化环保评分与供应链本地化、低碳生产等可持续性要求。',
+      impact: '该政策精准降低中低收入群体的纯电购车门槛，直接提振平价纯电车型的市场消费需求。通过电池欧洲产额外奖励，倒逼车企加速布局欧洲本土电池供应链。',
+      link: 'https://www.ecologie.gouv.fr/'
+    },
+    {
+      country: 'france',
+      countryName: '法国',
+      type: '环保与碳排放类',
+      name: '法国《气候与韧性法案》汽车电动化目标条款',
+      effectiveTime: '2023年9月起逐步实施',
+      summary: '承接欧盟2035年禁售燃油车目标，要求2030年起新售乘用车仅5%可超95gCO₂/km，2040年全面禁售化石燃料新车，强制公共/企业车队2030年70%为低排放车型。',
+      impact: '政策为法国汽车市场设定了清晰且刚性的电动化转型时间表，倒逼本土及海外车企大幅加大电动车研发投入与产能布局。',
+      link: 'https://www.gouvernement.fr/'
+    },
+    {
+      country: 'germany',
+      countryName: '德国',
+      type: '补贴与限制类',
+      name: '《2030年充电基础设施总体规划》草案及碳中和配套政策',
+      effectiveTime: '充电桩建设加速期自2025年起启动',
+      summary: '联邦交通部于2025年10月提交该规划草案，明确2030年实现1500万辆纯电动车保有量、100万个公共充电桩的目标，重点构建高速公路沿线电动卡车全国快充网。',
+      impact: '要求车企建立电池回收体系，物理法拆解回收率不低于80%；简化充电项目审批及电网接入流程。',
+      link: 'https://www.kba.de'
+    },
+    {
+      country: 'uae',
+      countryName: '阿联酋',
+      type: '环保与碳排放类',
+      name: '阿联酋《国家低碳战略2050》交通领域已生效措施',
+      effectiveTime: '2023年1月1日（已生效）',
+      summary: '这是阿联酋联邦政府为推进国家低碳转型在交通领域推出的核心政策，政策要求所有在阿联酋注册的新车必须满足欧6d排放标准，对高碳排放的燃油车额外征收碳附加费。',
+      impact: '对中国新能源车企而言，这一已生效政策直接削弱了燃油车的市场竞争力，为电动车创造了价格优势。',
+      link: 'https://u.ae/en-US/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/environment-and-energy/the-uae-net-zero-2050-strategy'
+    }
+  ],
+  safety: [
+    {
+      country: 'thailand',
+      countryName: '泰国',
+      type: '安全与监管类',
+      name: '泰国工业标准协会（TISI）制定的电动汽车及零部件技术标准',
+      effectiveTime: '持续更新与执行',
+      summary: '由泰国工业标准协会（TISI）制定并强制执行的全套产品安全与质量技术法规。标准体系覆盖电动汽车整车、动力电池、驱动电机、充电线缆及充电站等全产业链环节，总计超过198项具体标准。',
+      impact: '这是所有中国新能源汽车及零部件进入泰国市场必须跨越的、最关键的强制性技术门槛。获得认证是产品合法销售的前置条件。',
+      link: 'http://www.tisi.go.th/'
+    },
+    {
+      country: 'thailand',
+      countryName: '泰国',
+      type: '安全与监管类',
+      name: '泰国将车辆和电动汽车列为标签管控产品的措施（通报号G/TBT/N/THA/772）',
+      effectiveTime: '2025年8月',
+      summary: '这是两项具体的产品合规监管措施。标签管控要求所有新车（含电动汽车）的标签必须使用泰语，且信息准确无误。《有害物质清单（No.8）》则对电池生产、回收中可能涉及的特定化学品进行严格管制。',
+      impact: '增加了具体而细致的合规成本与责任。标签要求意味着所有车辆铭牌、说明书必须进行泰语本地化。',
+      link: 'https://thailand.go.th/'
+    },
+    {
+      country: 'uae',
+      countryName: '阿联酋',
+      type: '安全与监管类',
+      name: 'GSO海湾标准《电动汽车安全规范》',
+      effectiveTime: '2025年1月1日正式实施',
+      summary: '这是海湾阿拉伯国家合作委员会（GCC）统一推出的电动车安全强制标准，标准涵盖电池热失控防护、电磁兼容性、碰撞安全等12项核心测试。',
+      impact: '对中国车企而言，需提前投入研发适配该标准，升级车辆安全设计，但通过认证后，产品可直接进入整个GCC市场。',
+      link: 'https://www.gso.org.sa/wp-content/uploads/2025/12/MC-250905-Technical-Regulation-for-Electric-Vehicles-En.pdf'
+    }
+  ]
+};
+
+// 国家图标映射
+const countryFlags = {
+  'brazil': '🇧🇷',
+  'thailand': '🇹🇭',
+  'france': '🇫🇷',
+  'germany': '🇩🇪',
+  'uae': '🇦🇪'
+};
+
+// 渲染政策行
+function renderPolicyRow(policy) {
+  return `
+    <tr data-country="${policy.country}">
+      <td><strong>${countryFlags[policy.country]} ${policy.countryName}</strong></td>
+      <td>${policy.type}</td>
+      <td><strong>${policy.name}</strong></td>
+      <td>${policy.effectiveTime}</td>
+      <td>${policy.summary}</td>
+      <td>${policy.impact}</td>
+      <td><a href="${policy.link}" target="_blank" class="policy-link">查看详情 <i class="fas fa-external-link-alt"></i></a></td>
+    </tr>
+  `;
+}
+
+// 填充表格
+function populatePolicyTable(tableType, data) {
+  const tbody = document.getElementById(`${tableType}-tbody`);
+  tbody.innerHTML = data.map(renderPolicyRow).join('');
+}
+
+// 初始化页面
+function init() {
+  populatePolicyTable('market', policyDatabase.market);
+  populatePolicyTable('tariff', policyDatabase.tariff);
+  populatePolicyTable('subsidy', policyDatabase.subsidy);
+  populatePolicyTable('export', policyDatabase.export);
+  populatePolicyTable('carbon', policyDatabase.carbon);
+  populatePolicyTable('safety', policyDatabase.safety);
+}
+
+// 筛选功能
+function filterByCountry(country) {
+  const allTables = ['market', 'tariff', 'subsidy', 'export', 'carbon', 'safety'];
+  
+  allTables.forEach(tableType => {
+    const tbody = document.getElementById(`${tableType}-tbody`);
+    const rows = tbody.querySelectorAll('tr');
+    let hasVisibleRows = false;
+
+    rows.forEach(row => {
+      if (country === 'all' || row.dataset.country === country) {
+        row.style.display = '';
+        hasVisibleRows = true;
+      } else {
+        row.style.display = 'none';
+      }
+    });
+
+    // 显示或隐藏空状态
+    let emptyRow = tbody.querySelector('.policy-empty');
+    if (!hasVisibleRows && !emptyRow) {
+      emptyRow = document.createElement('tr');
+      emptyRow.className = 'policy-empty';
+      emptyRow.innerHTML = `<td colspan="7">该国家暂无${tableType === 'market' ? '市场准入' : tableType === 'tariff' ? '关税与税费' : tableType === 'subsidy' ? '补贴与限制' : tableType === 'export' ? '出口与贸易管制' : tableType === 'carbon' ? '环保与碳排放' : '安全与监管'}数据</td>`;
+      tbody.appendChild(emptyRow);
+    } else if (hasVisibleRows && emptyRow) {
+      emptyRow.remove();
+    }
+  });
+
+  // 更新标题
+  const subtitle = document.getElementById('policy-subtitle');
+  if (country === 'all') {
+    subtitle.textContent = '新能源汽车出海六大政策维度';
+  } else {
+    const countryNames = {
+      'brazil': '巴西',
+      'thailand': '泰国',
+      'france': '法国',
+      'germany': '德国',
+      'uae': '阿联酋'
+    };
+    subtitle.textContent = countryNames[country] + '相关政策解读';
+  }
+}
+
+// 绑定筛选按钮事件
+document.querySelectorAll('#policy-country-filter .filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    // 移除所有active类
+    document.querySelectorAll('#policy-country-filter .filter-btn').forEach(b => b.classList.remove('active'));
+    // 添加当前active类
+    this.classList.add('active');
+    // 执行筛选
+    filterByCountry(this.dataset.country);
+  });
+});
+
+// 页面加载时初始化
+document.addEventListener('DOMContentLoaded', init);
+
+// 检查URL参数
+const urlParams = new URLSearchParams(window.location.search);
+const countryParam = urlParams.get('country');
+if (countryParam) {
+  // 触发对应的筛选按钮点击
+  const targetBtn = document.querySelector(`#policy-country-filter .filter-btn[data-country="${countryParam}"]`);
+  if (targetBtn) {
+    targetBtn.click();
+    // 滚动到对应的类型
+    const hash = window.location.hash;
+    if (hash) {
+      setTimeout(() => {
+        const targetSection = document.querySelector(hash);
+        if (targetSection) {
+          targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 300);
+    }
+  }
+}
+</script>
+
+</body>
+</html>
